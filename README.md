@@ -1,35 +1,41 @@
 # ConductTraining (`ctrain`)
 
-**Open-source cross-science dataset distillation, blind multi-LLM jury, 3-second flashcard web app, cryptographic inter-rater kappa receipts, and 1-click Google Colab GPU trainer exporter.**
+**Insert any CSV, TSV, JSONL, TXT, or image folder -> auto-label & blind multi-LLM jury -> 3-second flashcard UI -> cryptographic human-kappa receipt & 1-click Google Colab GPU trainer.**
 
 - **Repository:** https://github.com/ConductScience-Foundation/conducttraining
-- **Public Open-Science Home:** https://conductscience.org
+- **Home:** https://conductscience.org
 - **License:** MIT (`LICENSE`)
-- **Version:** `0.2.0` (`VERSION`)
-- **Citation:** `CITATION.cff` (GitHub **"Cite this repository"** ready)
+- **Version:** `0.3.0` (`VERSION`)
+- **Citation:** `CITATION.cff`
 - **Competitive Landscape:** [`docs/COMPETITIVE_LANDSCAPE.md`](docs/COMPETITIVE_LANDSCAPE.md)
 - **UI & Copy Style Guide:** [`STYLE_GUIDE.md`](STYLE_GUIDE.md)
 
 ---
 
-## Built for All of Science (Zero Docker, Free Forever)
+## Insert Any Data -> Label -> Train (Zero Docker, Zero Schema)
 
-Turning 50,000 raw behavioral video frames, confocal microscopy tiles, clinical trial abstracts, qPCR curves, or LLM preference pairs into a trained model and a peer-reviewable *Methods* section usually requires paying per-seat commercial fees (Covidence, Rayyan, Prodigy) or maintaining heavy Docker + database stacks (Argilla, Label Studio).
+Most labeling and fine-tuning stacks force you to write custom JSON converters, boot Docker + PostgreSQL, or glue together separate tools for programmatic rules, LLM pre-labeling, human review, inter-rater reliability, and LoRA training.
 
-`conducttraining` (`ctrain`) installs in under one second with a single runtime dependency (`pydantic>=2.0`), ships **6 built-in cross-science starter recipes**, and also exports a **100% browser-local static web service (`ctrain export-webapp`)** for https://conductscience.org where sensitive lab or clinical files never leave the researcher's computer:
+`conducttraining` (`ctrain`) installs in under one second with **one runtime dependency (`pydantic>=2.0`)** and works directly on the files you already have on disk:
 
-| Recipe Slug (`ctrain init <slug>`) | Scientific Domain | Default Card Mode & Zero-Leakage `group_id` | Recommended Backbone |
-| --- | --- | --- | --- |
-| `animal_behavior` | Neuroscience / Ethology / Behavioral Video | `vision_card` (animal + recording session ID) | `google/vit-base-patch16-224` |
-| `microscopy_pathology` | Cell Biology / Glia / Histopathology | `vision_card` in darkroom mode (donor/biopsy ID) | `microsoft/swin-base-patch4-window7-224` |
-| `systematic_review` | PRISMA Screening & Clinical Trials | `text_classification` + PICO `<mark>` spans (PMID/DOI) | `microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext` |
-| `omics_assay_qc` | Bioinformatics / qPCR / Analytical Chemistry | `vision_card` + R-squared/Ct math rules (plate/run ID) | `allenai/scibert_scivocab_uncased` |
-| `clinical_dpo` | Scientific & Biomedical LLM Alignment | `pairwise_dpo` A/B preference cards (case ID) | `unsloth/Qwen2.5-7B-Instruct-bnb-4bit` |
-| `lab_safety_ppe` | Lab PPE, Microfluidics & Apparatus QC | `vision_card` optical inspection (camera/bay shift ID) | `google/vit-base-patch16-224` |
+```bash
+# Start labeling any CSV, TSV, JSONL, TXT, or folder of images in one command:
+ctrain start my_data.csv \
+  --prompt "How should this record be classified?" \
+  --labels "Relevant,Not Relevant,Needs Follow-up"
+
+# Or point straight at any folder of images:
+ctrain start ./my_images/ \
+  --prompt "Is this image clear and complete?" \
+  --labels "Pass,Defect,Unclear"
+```
+
+### The 3-Tier Active Distillation Funnel
 
 ```mermaid
 flowchart LR
-    RAW["50,000 Raw Items<br/>(JSONL / Images)"] --> T1["Tier 1: ctrain auto<br/>Deterministic Regex + Math Rules<br/>(CPU, $0)"]
+    RAW["Any Raw Data<br/>(.csv / .tsv / .jsonl / .txt / images)"] --> ING["ctrain start / ctrain ingest<br/>Zero-Schema Auto-Mapper"]
+    ING --> T1["Tier 1: ctrain auto<br/>Deterministic Regex + Math Rules<br/>(CPU, $0)"]
     T1 -->|"Unanimous rules"| SILVER["silver.jsonl"]
     T1 -->|"Abstain / Conflict"| T2["Tier 2: ctrain jury<br/>Blind 3-Model LLM Jury +<br/>Verbatim Quote Check"]
     T2 -->|"Unanimous + Quote Verified"| SILVER
@@ -38,29 +44,32 @@ flowchart LR
     SILVER --> SPLIT["ctrain split<br/>Zero-Leakage Group Hash"]
     GOLD --> SCORE["ctrain score<br/>Cohen's + Fleiss' Kappa +<br/>Wilson 95% CI Receipt"]
     GOLD --> SPLIT
-    SPLIT --> COLAB["ctrain export-colab<br/>Disconnect-Proof A100 .ipynb<br/>(vLLM + Unsloth LoRA + BiomedBERT)"]
+    SPLIT --> COLAB["ctrain export-colab<br/>Disconnect-Proof A100 .ipynb<br/>(vLLM + Unsloth LoRA + DeBERTa-v3)"]
 ```
 
 ---
 
 ## Key Capabilities
 
-1. **Four Native Task Card Modes (`conducttraining.schema`):**
-   - `text_classification`: fast 2-sentence classification with automatic `<mark>` keyword highlighting.
+1. **Universal Zero-Schema Ingestion (`conducttraining.ingest`):**
+   - Accepts `.csv`, `.tsv`, `.jsonl`, `.json`, `.txt` (one item per line), or any directory of images (`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.bmp`, `.svg`).
+   - Automatically detects text, ID, group, claim, A/B response pair, or image columns, or lets you override any column via `--text-col`, `--group-col`, `--option-a-col`, `--option-b-col`, and `--labels "A,B,C"`.
+2. **Four Native Task Card Modes (`conducttraining.schema`):**
+   - `text_classification`: fast passage classification with automatic `<mark>` keyword highlighting.
    - `quote_verification`: claim + source passage verification enforcing character-exact substring checks.
-   - `pairwise_dpo`: side-by-side Response A vs. Response B preference cards for RLHF / DPO alignment.
-   - `vision_card`: optical inspection cards for local images (path-jailed) or full URLs with click-to-zoom and dark calibration mode.
-2. **Zero Group Leakage (`split_cards_zero_leakage`):**
-   - Locks `group_id` (article DOI/PMID, patient ID, behavioral video ID, or camera burst) into a single split (`train`, `dev`, or `test`) and emits a Merkle SHA-256 `DatasetReceipt`.
-3. **Blind Multi-Model LLM Jury (`conducttraining.jury`):**
+   - `pairwise_dpo`: side-by-side Option A vs. Option B preference cards for RLHF / DPO alignment.
+   - `vision_card`: image flashcards for local files (path-jailed) or full URLs with click-to-zoom and dark mode (`T`).
+3. **Zero Group Leakage (`split_cards_zero_leakage`):**
+   - Locks `group_id` (document ID, thread ID, recording ID, or folder) into a single split (`train`, `dev`, or `test`) and emits a Merkle SHA-256 `DatasetReceipt`.
+4. **Blind Multi-Model LLM Jury (`conducttraining.jury`):**
    - Pluggable providers over Python stdlib HTTP: `OpenAICompatibleProvider`, `VLLMBatchProvider`, `OllamaProvider`, `AnthropicProvider`, `GeminiProvider`, plus CPU-deterministic `MockJuryProvider`.
-   - Rejects hallucinated evidence via `verify_verbatim_quote` and prioritizes high-Shannon-entropy disagreements for human review.
-4. **3-Second Flashcard Web UI (`conducttraining.server`):**
-   - Zero frontend build step. Supports Light and Dark calibration themes (`T`), hotkeys `1`-`9`, `Space` (Skip), `Z` (Undo via append-only tombstone), `F` (Flag), `ArrowLeft`/`ArrowRight`, mobile thumb dock, live pace + ETA counter, and blind dual-reviewer isolation (`?reviewer=alice` vs `?reviewer=bob`).
-5. **Grant- & Paper-Ready Reliability Receipts (`conducttraining.metrics`):**
-   - Computes exact **Cohen's kappa** (with Fleiss-Cohen-Everitt asymptotic 95% CI), **Fleiss' kappa** (3+ raters or LLM jurors), **Wilson 95% binomial confidence intervals**, confusion matrices, and Jury-vs-Human calibration tables into `BENCHMARK_RECEIPT.json` + Markdown.
-6. **Disconnect-Proof Colab A100 Exporter (`conducttraining.colab`):**
-   - Generates a ready-to-run `.ipynb` with Google Drive checkpointing, subprocess-isolated `vLLM` multi-model jury cells (100% VRAM release between models), `BiomedBERT`/`DeBERTa-v3` cross-encoder training, and `Unsloth` + `TRL` 4-bit QLoRA (`SFTTrainer` / `DPOTrainer`).
+   - Rejects hallucinated evidence via `verify_verbatim_quote` and routes high-Shannon-entropy disagreements to human review.
+5. **3-Second Local Server & Zero-Backend Static Web App (`server.py` & `webapp.py`):**
+   - `ctrain start` / `ctrain cards`: local HTTP server with append-only `fsync` JSONL saving and blind dual-reviewer links (`?reviewer=alice` vs `?reviewer=bob`).
+   - `ctrain export-webapp`: generates a standalone static `index.html` where anyone can drag-and-drop local `.csv`/`.jsonl`/`.txt`/image files in the browser, pick columns, customize `1..9` labels, compute Cohen's kappa, and export labeled `.jsonl` + Colab `.ipynb` with zero backend server.
+6. **Cryptographic Reliability Receipts & Colab A100 Exporter (`metrics.py` & `colab.py`):**
+   - `ctrain score` computes exact **Cohen's kappa**, **Fleiss' kappa** (3+ raters/models), **Wilson 95% confidence intervals**, confusion matrices, and Jury-vs-Human calibration tables (`BENCHMARK_RECEIPT.json` + Markdown).
+   - `ctrain export-colab` generates a disconnect-proof Google Colab `.ipynb` with Drive checkpointing, subprocess-isolated `vLLM` multi-model jury cells, `DeBERTa-v3` cross-encoder training, and `Unsloth` + `TRL` 4-bit QLoRA (`SFTTrainer` / `DPOTrainer`).
 
 ---
 
@@ -74,16 +83,22 @@ pip install -e ".[dev]"
 
 ---
 
-## 60-Second CLI Quickstart
+## End-to-End CLI Workflow
 
 ```bash
-# 1. Tier-1 deterministic rules (CPU, ~100k items/sec)
-ctrain auto examples/clinical_trial_claims/raw_claims.jsonl \
-  --rules examples/clinical_trial_claims/rules.json \
+# 1. Convert any raw CSV/TSV/TXT/JSONL or image folder into TaskCard JSONL
+ctrain ingest examples/text_and_quotes/raw_documents.csv \
+  --prompt "Does the source passage support the claim?" \
+  --labels "Supported,Unsupported,Contradicted" \
+  -o work/cards.jsonl
+
+# 2. Tier-1 deterministic rules (CPU, ~100k items/sec)
+ctrain auto work/cards.jsonl \
+  --rules examples/text_and_quotes/rules.json \
   --silver-out work/silver_t1.jsonl \
   --remaining-out work/tier2_queue.jsonl
 
-# 2. Tier-2 blind 3-model LLM jury (use mock:* offline or openai:/vllm:/anthropic:/gemini:)
+# 3. Tier-2 blind 3-model LLM jury (use mock:* offline or openai:/vllm:/anthropic:/gemini:)
 ctrain jury work/tier2_queue.jsonl \
   --juror mock:juror-qwen \
   --juror mock:juror-llama \
@@ -92,26 +107,20 @@ ctrain jury work/tier2_queue.jsonl \
   --silver-out work/silver_t2.jsonl \
   --deck-out work/review_deck.json
 
-# 3. Tier-3 3-second flashcard web app (blind dual-annotator links)
+# 4. Tier-3 3-second flashcard web app (blind dual-annotator links)
 ctrain cards work/review_deck.json --judgments work/judgments.jsonl --port 8788
 # Open http://127.0.0.1:8788/?reviewer=alice and http://127.0.0.1:8788/?reviewer=bob
 
-# 4. Compute Cohen's kappa, Fleiss' kappa, Wilson 95% CIs, and Markdown grant table
-ctrain score work/review_deck.json examples/clinical_trial_claims/sample_judgments.jsonl \
+# 5. Compute Cohen's kappa, Fleiss' kappa, Wilson 95% CIs, and Markdown report
+ctrain score work/review_deck.json examples/text_and_quotes/sample_judgments.jsonl \
   --out work/BENCHMARK_RECEIPT.json \
   --markdown work/BENCHMARK_REPORT.md
 
-# 5. Zero-leakage article/group train/dev/test split
-ctrain split examples/clinical_trial_claims/raw_claims.jsonl --out-dir work/splits
+# 6. Zero-leakage document/group train/dev/test split
+ctrain split work/cards.jsonl --out-dir work/splits
 
-# 6. Export disconnect-proof Google Colab A100 notebook
+# 7. Export disconnect-proof Google Colab A100 trainer + standalone static web app
 ctrain export-colab --out work/conducttraining_a100.ipynb --track both
-
-# 7. Scaffold any cross-science starter workspace (e.g. animal_behavior, microscopy_pathology, systematic_review)
-ctrain recipes
-ctrain init animal_behavior --out-dir work/mouse_oft
-
-# 8. Export zero-backend static web service for https://conductscience.org or GitHub Pages
 ctrain export-webapp --out-dir work/web_service
 ```
 
@@ -126,32 +135,25 @@ from conducttraining import (
     BlindJuryEngine,
     MockJuryProvider,
     TaskCard,
-    TaskType,
+    ingest_any_data,
     labeling_function,
     split_cards_zero_leakage,
 )
 
-@labeling_function(name="explicit_null_p_value")
-def lf_null_finding(card: TaskCard) -> str | None:
-    p_val = card.metadata.get("p_value")
-    if p_val is not None and float(p_val) >= 0.20:
+cards = ingest_any_data(
+    "examples/text_and_quotes/raw_documents.csv",
+    prompt="Does the passage support the claim?",
+    labels="Supported,Unsupported,Contradicted",
+)
+
+@labeling_function(name="low_confidence_score")
+def lf_low_score(card: TaskCard) -> str | None:
+    score = card.metadata.get("confidence_score")
+    if score is not None and float(score) < 0.25:
         return "unsupported"
     return ABSTAIN
 
-cards = [
-    TaskCard(
-        card_id="c1",
-        group_id="pmid_39001122",
-        task_type=TaskType.QUOTE_VERIFICATION,
-        prompt="Does the passage support the efficacy claim?",
-        claim="Intervention X significantly reduced 28-day mortality.",
-        text="In 420 randomized patients, 28-day mortality did not differ between groups (p = 0.42).",
-        quote_span="28-day mortality did not differ between groups",
-        metadata={"p_value": 0.42},
-    ),
-]
-
-silver_t1, queue_t2, _, _ = AutoLabelPipeline([lf_null_finding]).run_batch(cards)
+silver_t1, queue_t2, _, _ = AutoLabelPipeline([lf_low_score]).run_batch(cards)
 jury = BlindJuryEngine([MockJuryProvider("m1"), MockJuryProvider("m2"), MockJuryProvider("m3")])
 silver_t2, review_deck, _, _ = jury.run_batch(queue_t2)
 splits, receipt = split_cards_zero_leakage(cards)
@@ -162,8 +164,8 @@ assert receipt.zero_group_leakage is True
 
 ## Runnable Examples
 
-- [`examples/clinical_trial_claims/`](examples/clinical_trial_claims/README.md): End-to-end clinical claim quote verification + DPO preference pipeline with dual blind human raters (`alice` and `bob`) and reliability receipt output.
-- [`examples/vision_qc_cards/`](examples/vision_qc_cards/README.md): End-to-end CPU-generated SVG optical inspection cards (`vision_card`) for laboratory apparatus & PPE quality control.
+- [`examples/text_and_quotes/`](examples/text_and_quotes/README.md): Raw CSV ingestion, fact-quote verification, side-by-side A/B response preference ingestion, 3-rater blind kappa scoring, and Colab notebook export.
+- [`examples/shape_images/`](examples/shape_images/README.md): Raw image folder ingestion with CPU-generated geometric SVG shapes, local path-jailed media serving, and dual-rater reliability receipt generation.
 
 ---
 

@@ -705,7 +705,7 @@
 
   <!-- Vision zoom modal -->
   <div class="modal-backdrop" id="zoomModal" role="dialog" aria-modal="true" aria-label="Zoomed image view">
-    <img id="zoomImg" alt="Zoomed card specimen" style="max-width: 94vw; max-height: 90vh; border-radius: 12px;" />
+    <img id="zoomImg" alt="Zoomed card image" style="max-width: 94vw; max-height: 90vh; border-radius: 12px;" />
   </div>
 
   <script>
@@ -932,7 +932,7 @@
         } else if (card.task_type === "vision_card" || card.resolved_image_url) {
           const hasText = Boolean(card.text);
           html += '<div class="vision-layout ' + (hasText ? "" : "image-only") + '">' +
-            '<div class="vision-stage"><img id="cardSpecimenImg" src="' + escapeHtml(card.resolved_image_url || "") + '" alt="Card visual stimulus" /></div>' +
+            '<div class="vision-stage"><img id="cardPreviewImg" src="' + escapeHtml(card.resolved_image_url || "") + '" alt="Card visual stimulus" /></div>' +
             (hasText ? '<div class="passage-body">' + renderHighlightedHtml(card.text, highlights) + "</div>" : "") +
           "</div>";
         } else {
@@ -941,7 +941,7 @@
 
         el.cardContentArea.innerHTML = html;
 
-        const imgEl = document.getElementById("cardSpecimenImg");
+        const imgEl = document.getElementById("cardPreviewImg");
         if (imgEl) {
           imgEl.addEventListener("click", function () {
             el.zoomImg.src = imgEl.src;

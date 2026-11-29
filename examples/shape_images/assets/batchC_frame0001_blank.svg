@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+  <rect width="480" height="320" fill="#10141A"/>
+  <rect x="80" y="70" width="320" height="180" rx="10" fill="none" stroke="#2C3342" stroke-width="2" stroke-dasharray="6,6"/>
+  <text x="24" y="36" fill="#A4ABB8" font-family="sans-serif" font-size="16" font-weight="bold">Item C01: Empty Frame</text>
+</svg>

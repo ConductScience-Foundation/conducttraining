@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
-  <rect width="480" height="320" fill="#181D26"/>
-  <rect x="60" y="90" width="360" height="140" rx="10" fill="#D8DCE3" stroke="#B91C1C" stroke-width="3"/>
-  <polyline points="150,92 176,138 164,172 202,228" fill="none" stroke="#B91C1C" stroke-width="5"/>
-  <text x="24" y="38" fill="#F5F6F8" font-family="sans-serif" font-size="16" font-weight="bold">Specimen A02: Acrylic Wall Hairline Fracture</text>
-</svg>

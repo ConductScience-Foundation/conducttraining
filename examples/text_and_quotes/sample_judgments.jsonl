@@ -1,0 +1,14 @@
+{"judgment_id":"jdg_a1","card_id":"doc_005","reviewer_id":"alice","action":"label","label":"unsupported","choice_key":"2","response_ms":2350,"card_sha256":"","timestamp_utc":"2026-11-29T15:00:01Z"}
+{"judgment_id":"jdg_a2_mistake","card_id":"doc_006","reviewer_id":"alice","action":"label","label":"unsupported","choice_key":"2","response_ms":1850,"card_sha256":"","timestamp_utc":"2026-11-29T15:00:03Z"}
+{"judgment_id":"jdg_a2_undo","card_id":"doc_006","reviewer_id":"alice","action":"undo","target_judgment_id":"jdg_a2_mistake","response_ms":0,"card_sha256":"","timestamp_utc":"2026-11-29T15:00:04Z"}
+{"judgment_id":"jdg_a2_fixed","card_id":"doc_006","reviewer_id":"alice","action":"label","label":"supported","choice_key":"1","response_ms":2280,"card_sha256":"","timestamp_utc":"2026-11-29T15:00:07Z"}
+{"judgment_id":"jdg_a3","card_id":"doc_008","reviewer_id":"alice","action":"label","label":"contradicted","choice_key":"3","response_ms":2590,"card_sha256":"","timestamp_utc":"2026-11-29T15:00:10Z"}
+{"judgment_id":"jdg_a4","card_id":"doc_010","reviewer_id":"alice","action":"label","label":"contradicted","choice_key":"3","response_ms":2190,"card_sha256":"","timestamp_utc":"2026-11-29T15:00:13Z"}
+{"judgment_id":"jdg_b1","card_id":"doc_005","reviewer_id":"bob","action":"label","label":"unsupported","choice_key":"2","response_ms":2710,"card_sha256":"","timestamp_utc":"2026-11-29T15:05:01Z"}
+{"judgment_id":"jdg_b2","card_id":"doc_006","reviewer_id":"bob","action":"label","label":"supported","choice_key":"1","response_ms":2490,"card_sha256":"","timestamp_utc":"2026-11-29T15:05:04Z"}
+{"judgment_id":"jdg_b3","card_id":"doc_008","reviewer_id":"bob","action":"label","label":"contradicted","choice_key":"3","response_ms":2840,"card_sha256":"","timestamp_utc":"2026-11-29T15:05:07Z"}
+{"judgment_id":"jdg_b4","card_id":"doc_010","reviewer_id":"bob","action":"label","label":"contradicted","choice_key":"3","response_ms":2410,"card_sha256":"","timestamp_utc":"2026-11-29T15:05:10Z"}
+{"judgment_id":"jdg_c1","card_id":"doc_005","reviewer_id":"carol","action":"label","label":"unsupported","choice_key":"2","response_ms":2600,"card_sha256":"","timestamp_utc":"2026-11-29T15:10:01Z"}
+{"judgment_id":"jdg_c2","card_id":"doc_006","reviewer_id":"carol","action":"label","label":"supported","choice_key":"1","response_ms":2340,"card_sha256":"","timestamp_utc":"2026-11-29T15:10:04Z"}
+{"judgment_id":"jdg_c3","card_id":"doc_008","reviewer_id":"carol","action":"label","label":"unsupported","choice_key":"2","response_ms":2980,"card_sha256":"","timestamp_utc":"2026-11-29T15:10:08Z"}
+{"judgment_id":"jdg_c4","card_id":"doc_010","reviewer_id":"carol","action":"label","label":"contradicted","choice_key":"3","response_ms":2250,"card_sha256":"","timestamp_utc":"2026-11-29T15:10:11Z"}

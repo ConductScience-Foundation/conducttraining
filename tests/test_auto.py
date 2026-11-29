@@ -13,9 +13,9 @@ from conducttraining.schema import TaskCard, TaskType
 
 
 def test_python_decorator_and_declarative_rules() -> None:
-    @labeling_function(name="explicit_retraction")
-    def lf_retracted(card: TaskCard) -> str | None:
-        if card.text and "retracted by the authors" in card.text.lower():
+    @labeling_function(name="explicit_deprecation")
+    def lf_deprecated(card: TaskCard) -> str | None:
+        if card.text and "deprecated in version" in card.text.lower():
             return "negative"
         return ABSTAIN
 
@@ -23,16 +23,16 @@ def test_python_decorator_and_declarative_rules() -> None:
         DeclarativeRuleSpec(
             name="rx_improved",
             kind="regex",
-            pattern=r"statistically\s+significant\s+improvement",
-            exclude_pattern=r"not\s+observe",
+            pattern=r"measurable\s+throughput\s+gain",
+            exclude_pattern=r"did\s+not\s+observe",
             label="positive",
         )
     )
     math_neg = compile_declarative_rule(
         DeclarativeRuleSpec(
-            name="math_high_p",
+            name="math_high_error_rate",
             kind="math",
-            field="metadata.p_value",
+            field="metadata.error_rate",
             op="gte",
             value=0.50,
             label="negative",
@@ -43,32 +43,31 @@ def test_python_decorator_and_declarative_rules() -> None:
         TaskCard(
             card_id="c1",
             task_type=TaskType.TEXT_CLASSIFICATION,
-            text="We observed a statistically significant improvement in gait speed.",
-            metadata={"p_value": 0.004},
+            text="Benchmarks confirmed a measurable throughput gain under load.",
+            metadata={"error_rate": 0.004},
         ),
         TaskCard(
             card_id="c2",
             task_type=TaskType.TEXT_CLASSIFICATION,
-            text="No difference between groups.",
-            metadata={"p_value": 0.81},
+            text="Requests timed out frequently.",
+            metadata={"error_rate": 0.81},
         ),
-        # Conflict: both rx_improved (positive) and high_p (negative) fire -> unanimous policy MUST abstain!
+        # Conflict: both rx_improved (positive) and math_high_error_rate (negative) fire -> abstain
         TaskCard(
             card_id="c3_conflict",
             task_type=TaskType.TEXT_CLASSIFICATION,
-            text="Claimed a statistically significant improvement despite p=0.72.",
-            metadata={"p_value": 0.72},
+            text="Reported a measurable throughput gain despite high failures.",
+            metadata={"error_rate": 0.72},
         ),
-        # Unmatched -> abstain
         TaskCard(
             card_id="c4_ambig",
             task_type=TaskType.TEXT_CLASSIFICATION,
-            text="Borderline trend toward faster recovery.",
-            metadata={"p_value": 0.09},
+            text="Modest latency shift on cold start.",
+            metadata={"error_rate": 0.09},
         ),
     ]
 
-    pipeline = AutoLabelPipeline([lf_retracted, rx_pos, math_neg], tie_policy="unanimous")
+    pipeline = AutoLabelPipeline([lf_deprecated, rx_pos, math_neg], tie_policy="unanimous")
     silver, remaining, _, summary = pipeline.run_batch(cards)
 
     assert summary.total_cards == 4
@@ -78,7 +77,6 @@ def test_python_decorator_and_declarative_rules() -> None:
     assert {s.card_id: s.label for s in silver} == {"c1": "positive", "c2": "negative"}
     assert [r.card_id for r in remaining] == ["c3_conflict", "c4_ambig"]
 
-    # Priority policy resolves conflicts in rule order
     prio_pipeline = AutoLabelPipeline([rx_pos, math_neg], tie_policy="priority")
     res_prio, had_conflict = prio_pipeline.evaluate_card(cards[2])
     assert had_conflict is True

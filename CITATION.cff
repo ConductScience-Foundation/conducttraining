@@ -1,27 +1,27 @@
 cff-version: 1.2.0
-message: "If you use ConductTraining in your research, dataset curation, or model training, please cite this software."
-title: "ConductTraining: Open-source scientific dataset distillation, blind multi-LLM juries, 3-second flashcard adjudication, and cryptographic reliability receipts"
+message: "If you use ConductTraining in your dataset curation, evaluation, or model training workflows, please cite this software."
+title: "ConductTraining: Zero-Docker dataset ingestion, blind multi-LLM juries, 3-second flashcard labeling, inter-rater kappa receipts, and Colab trainer export"
 type: software
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-11-29
 license: MIT
 repository-code: "https://github.com/ConductScience-Foundation/conducttraining"
 url: "https://conductscience.org"
 keywords:
-  - scientific-annotation
+  - data-annotation
   - active-learning
+  - data-centric-ai
   - inter-rater-reliability
   - cohens-kappa
   - fleiss-kappa
   - llm-as-a-judge
-  - animal-behavior
-  - histopathology
-  - systematic-review
+  - dpo
   - fine-tuning
+  - weak-supervision
 authors:
   - given-names: Shuhan
     family-names: He
-    affiliation: "Department of Emergency Medicine, Massachusetts General Hospital, and Harvard Medical School; ConductScience Foundation"
+    affiliation: "ConductScience Foundation"
     orcid: "https://orcid.org/0000-0002-9902-5077"
   - name: "ConductScience Foundation"
     website: "https://conductscience.org"

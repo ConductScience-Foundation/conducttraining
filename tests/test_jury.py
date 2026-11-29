@@ -19,15 +19,11 @@ from conducttraining.schema import TaskCard, TaskType
 
 
 def test_verify_verbatim_quote_strictness() -> None:
-    passage = "In 312 randomized participants, systolic blood pressure fell by 11.4 mmHg (p < 0.001)."
-    assert verify_verbatim_quote("systolic blood pressure fell by 11.4 mmHg", [passage]) is True
-    # Whitespace and smart quote normalization allowed
-    assert verify_verbatim_quote("systolic   blood\npressure fell by 11.4 mmHg", [passage]) is True
-    # Ellipsis splice rejected
-    assert verify_verbatim_quote("In 312 randomized ... fell by 11.4 mmHg", [passage]) is False
-    # Hallucinated paraphrase rejected
-    assert verify_verbatim_quote("blood pressure dropped by 11.4 mmHg", [passage]) is False
-    # Too short rejected
+    passage = "Across 312 benchmark runs, median query latency fell by 11.4 ms under load."
+    assert verify_verbatim_quote("median query latency fell by 11.4 ms", [passage]) is True
+    assert verify_verbatim_quote("median   query\nlatency fell by 11.4 ms", [passage]) is True
+    assert verify_verbatim_quote("Across 312 ... fell by 11.4 ms", [passage]) is False
+    assert verify_verbatim_quote("query latency dropped by 11.4 ms", [passage]) is False
     assert verify_verbatim_quote("by 11", [passage], min_chars=8) is False
 
 
@@ -43,22 +39,21 @@ def test_vote_entropy_and_jury_routing() -> None:
         TaskCard(
             card_id="clean_1",
             task_type=TaskType.QUOTE_VERIFICATION,
-            claim="Mortality decreased.",
-            text="Treatment statistically significantly reduced mortality at day 30 (p = 0.003).",
-            quote_span="statistically significantly reduced mortality at day 30",
+            claim="Throughput increased.",
+            text="Benchmark logs verified that request throughput increased by 35% on standard nodes.",
+            quote_span="request throughput increased by 35% on standard nodes",
             metadata={"mock_consensus_label": "supported"},
         ),
         TaskCard(
             card_id="hallucinated_quote_card",
             task_type=TaskType.QUOTE_VERIFICATION,
-            claim="Mortality decreased.",
-            text="Short trial report with different wording altogether.",
+            claim="Throughput increased.",
+            text="Short summary report with different wording altogether.",
             quote_span="nonexistent span in passage",
             metadata={"mock_consensus_label": "supported"},
         ),
     ]
 
-    # Juror 3 hallucinates quotes on purpose -> clean_1 must ALSO fail quote verification!
     hallucinating_engine = BlindJuryEngine(
         jurors=[
             MockJuryProvider("j1", disagreement_rate=0.0),
@@ -74,7 +69,6 @@ def test_vote_entropy_and_jury_routing() -> None:
     assert sum_h.unverified_quote_count == 2
     assert all(a.routing_reason == "unverified_quote" for a in aggs_h)
 
-    # Honest unanimous jurors accept clean_1 into silver and reject hallucinated_quote_card
     clean_engine = BlindJuryEngine(
         jurors=[
             MockJuryProvider("j1", disagreement_rate=0.0),
@@ -84,7 +78,6 @@ def test_vote_entropy_and_jury_routing() -> None:
         require_quote=True,
         calibration_sample_rate=0.0,
     )
-    # Remove text fallback on card 2 by making text shorter than 12 chars so no valid quote exists
     cards[1] = TaskCard(
         card_id="no_quote_possible",
         task_type=TaskType.QUOTE_VERIFICATION,
@@ -110,7 +103,7 @@ def test_openai_compatible_and_vllm_batch_over_ephemeral_http() -> None:
                 {
                     "label": "supported",
                     "confidence": 0.93,
-                    "quote": "primary endpoint met with p = 0.001",
+                    "quote": "checksum verification succeeded across all shards",
                     "rationale": f"Verified by {model_name}",
                 }
             )
@@ -134,8 +127,8 @@ def test_openai_compatible_and_vllm_batch_over_ephemeral_http() -> None:
         card = TaskCard(
             card_id="http_card_1",
             task_type=TaskType.QUOTE_VERIFICATION,
-            claim="Primary endpoint succeeded.",
-            text="Trial report confirmed the primary endpoint met with p = 0.001 in all cohorts.",
+            claim="All shards verified.",
+            text="Audit logs confirmed that checksum verification succeeded across all shards.",
         )
         engine = BlindJuryEngine(jurors=[p1, p2], require_quote=True, calibration_sample_rate=0.0)
         silver, deck, _, _ = engine.run_batch([card])

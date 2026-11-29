@@ -1,4 +1,4 @@
-"""End-to-end CLI, Colab `.ipynb` exporter, and runnable quickstart example tests."""
+"""End-to-end CLI, Colab `.ipynb` exporter, and runnable domain-neutral quickstart tests."""
 
 from __future__ import annotations
 
@@ -6,16 +6,17 @@ import json
 from pathlib import Path
 
 from conducttraining.cli import main as ctrain_main
-from examples.clinical_trial_claims.run_pipeline import run_demo as run_clinical_demo
-from examples.vision_qc_cards.run_vision_pipeline import run_vision_demo
+from examples.shape_images.run_shape_pipeline import run_shape_demo
+from examples.text_and_quotes.run_pipeline import run_demo as run_text_demo
 
 
 def test_cli_full_pipeline_and_colab_notebook_validity(tmp_path: Path) -> None:
     repo_root = Path(__file__).resolve().parent.parent
-    raw_claims = repo_root / "examples" / "clinical_trial_claims" / "raw_claims.jsonl"
-    rules_json = repo_root / "examples" / "clinical_trial_claims" / "rules.json"
-    sample_judgments = repo_root / "examples" / "clinical_trial_claims" / "sample_judgments.jsonl"
+    raw_csv = repo_root / "examples" / "text_and_quotes" / "raw_documents.csv"
+    rules_json = repo_root / "examples" / "text_and_quotes" / "rules.json"
+    sample_judgments = repo_root / "examples" / "text_and_quotes" / "sample_judgments.jsonl"
 
+    cards_jsonl = tmp_path / "cards.jsonl"
     silver_t1 = tmp_path / "silver_t1.jsonl"
     queue_t2 = tmp_path / "queue_t2.jsonl"
     silver_t2 = tmp_path / "silver_t2.jsonl"
@@ -24,12 +25,30 @@ def test_cli_full_pipeline_and_colab_notebook_validity(tmp_path: Path) -> None:
     report_md = tmp_path / "BENCHMARK_REPORT.md"
     splits_dir = tmp_path / "splits"
     colab_ipynb = tmp_path / "conducttraining_a100.ipynb"
+    webapp_dir = tmp_path / "webapp"
+
+    assert (
+        ctrain_main(
+            [
+                "ingest",
+                str(raw_csv),
+                "--prompt",
+                "Does the passage support the claim?",
+                "--labels",
+                "Supported,Unsupported,Contradicted",
+                "-o",
+                str(cards_jsonl),
+            ]
+        )
+        == 0
+    )
+    assert cards_jsonl.exists()
 
     assert (
         ctrain_main(
             [
                 "auto",
-                str(raw_claims),
+                str(cards_jsonl),
                 "--rules",
                 str(rules_json),
                 "--silver-out",
@@ -68,7 +87,7 @@ def test_cli_full_pipeline_and_colab_notebook_validity(tmp_path: Path) -> None:
         ctrain_main(
             [
                 "score",
-                str(raw_claims),
+                str(cards_jsonl),
                 str(sample_judgments),
                 "--out",
                 str(receipt_json),
@@ -80,7 +99,7 @@ def test_cli_full_pipeline_and_colab_notebook_validity(tmp_path: Path) -> None:
     )
     assert receipt_json.exists() and report_md.exists()
 
-    assert ctrain_main(["split", str(raw_claims), "--out-dir", str(splits_dir)]) == 0
+    assert ctrain_main(["split", str(cards_jsonl), "--out-dir", str(splits_dir)]) == 0
     split_receipt = json.loads((splits_dir / "DATASET_RECEIPT.json").read_text(encoding="utf-8"))
     assert split_receipt["zero_group_leakage"] is True
 
@@ -104,25 +123,28 @@ def test_cli_full_pipeline_and_colab_notebook_validity(tmp_path: Path) -> None:
     all_code = "\n".join(
         "".join(cell["source"]) for cell in nb["cells"] if cell["cell_type"] == "code"
     )
-    # Verify disconnect-proof checkpoints, subprocess vLLM, Unsloth/TRL, and cross-encoder
     assert "drive.mount" in all_code
     assert "_run_single_vllm_juror.py" in all_code
     assert "FastLanguageModel" in all_code
     assert "DPOTrainer" in all_code and "SFTTrainer" in all_code
-    assert "AutoModelForSequenceClassification" in all_code
+    assert "microsoft/deberta-v3-base" in all_code
     assert "resume_from_checkpoint" in all_code
 
-    # Verify every code cell inside the generated .ipynb compiles as valid Python syntax!
     for cell in nb["cells"]:
         if cell["cell_type"] == "code":
             compile("".join(cell["source"]), filename=f"<cell:{cell['id']}>", mode="exec")
 
+    assert ctrain_main(["export-webapp", "--out-dir", str(webapp_dir)]) == 0
+    assert (webapp_dir / "index.html").exists()
 
-def test_both_quickstart_examples_run_cleanly(tmp_path: Path) -> None:
-    clinical_res = run_clinical_demo(tmp_path / "clinical")
-    assert clinical_res["zero_group_leakage"] is True
-    assert len(str(clinical_res["receipt_sha256"])) == 64
 
-    vision_res = run_vision_demo(tmp_path / "vision")
-    assert vision_res["tier1_resolved"] == 1
-    assert len(str(vision_res["receipt_sha256"])) == 64
+def test_both_domain_neutral_examples_run_cleanly(tmp_path: Path) -> None:
+    text_res = run_text_demo(tmp_path / "text_demo")
+    assert text_res["zero_group_leakage"] is True
+    assert text_res["ingested_doc_cards"] == 10
+    assert text_res["ingested_dpo_cards"] == 2
+    assert len(str(text_res["receipt_sha256"])) == 64
+
+    shape_res = run_shape_demo(tmp_path / "shape_demo")
+    assert shape_res["card_count"] == 4
+    assert len(str(shape_res["receipt_sha256"])) == 64

@@ -1,4 +1,4 @@
-"""ConductTraining (`ctrain`): 3-tier active dataset distillation, blind LLM jury, flashcards, and kappa receipts."""
+"""ConductTraining (`ctrain`): universal data ingestion, blind LLM jury, 3-second flashcards, kappa receipts, and Colab trainer export."""
 
 from conducttraining.auto import (
     ABSTAIN,
@@ -10,6 +10,7 @@ from conducttraining.auto import (
     load_rules_file,
 )
 from conducttraining.colab import ColabExportConfig, build_colab_notebook, export_colab_notebook
+from conducttraining.ingest import ingest_any_data, parse_labels_spec, slugify_label
 from conducttraining.jury import (
     AnthropicProvider,
     BlindJuryEngine,
@@ -48,17 +49,10 @@ from conducttraining.schema import (
     save_jsonl,
     split_cards_zero_leakage,
 )
-from conducttraining.recipes import (
-    RECIPES,
-    ScientificRecipe,
-    build_recipe_bundle,
-    init_recipe_workspace,
-    list_recipes,
-)
 from conducttraining.server import FlashcardDeckStore, create_flashcard_server
 from conducttraining.webapp import build_static_webapp_html, export_static_webapp
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "ABSTAIN",
@@ -82,15 +76,12 @@ __all__ = [
     "MockJuryProvider",
     "OllamaProvider",
     "OpenAICompatibleProvider",
-    "RECIPES",
-    "ScientificRecipe",
     "SilverRecord",
     "TaskCard",
     "TaskType",
     "VLLMBatchProvider",
     "__version__",
     "build_colab_notebook",
-    "build_recipe_bundle",
     "build_static_webapp_html",
     "canonical_sha256",
     "compile_declarative_rule",
@@ -99,17 +90,18 @@ __all__ = [
     "create_flashcard_server",
     "export_colab_notebook",
     "export_static_webapp",
-    "init_recipe_workspace",
+    "ingest_any_data",
     "labeling_function",
-    "list_recipes",
     "load_cards",
     "load_judgments_jsonl",
     "load_rules_file",
+    "parse_labels_spec",
     "render_markdown_report",
     "resolve_active_judgments",
     "run_score_files",
     "save_jsonl",
     "score_dataset_reliability",
+    "slugify_label",
     "split_cards_zero_leakage",
     "verify_verbatim_quote",
     "wilson_interval",

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "conducttraining"
 dynamic = ["version"]
-description = "Zero-Docker 3-tier dataset distillation, blind LLM jury, 3-second flashcard UI, scientific kappa receipts, and Colab trainer exporter."
+description = "Insert any CSV, JSONL, TXT, or image folder -> auto-label & blind LLM jury -> 3-second flashcard UI -> kappa receipt & Colab trainer."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
@@ -15,18 +15,15 @@ authors = [
 ]
 keywords = [
   "active-learning",
-  "animal-behavior",
   "annotation",
-  "bioinformatics",
   "cohens-kappa",
   "data-centric-ai",
+  "dataset-curation",
   "dpo",
   "fine-tuning",
   "fleiss-kappa",
-  "histopathology",
   "inter-rater-reliability",
   "llm-as-a-judge",
-  "systematic-review",
   "weak-supervision",
 ]
 classifiers = [
@@ -40,9 +37,7 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
-  "Topic :: Scientific/Engineering :: Bio-Informatics",
-  "Topic :: Scientific/Engineering :: Image Recognition",
-  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
   "pydantic>=2.0,<3.0",

@@ -1,4 +1,4 @@
-"""Open-source release hygiene tests: zero secrets, zero local paths, semver sync, full URLs."""
+"""Open-source release hygiene tests: zero secrets, zero local paths, zero internal domain leakage."""
 
 from __future__ import annotations
 
@@ -17,6 +17,17 @@ _SECRET_PATTERNS = [
     re.compile(r"\b(?:192\.168|10\.\d{1,3}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\.\d{1,3}\.\d{1,3}\b"),
 ]
 
+_FORBIDDEN_DOMAIN_LEAK_RE = re.compile(
+    r"\b("
+    r"conductvision|conductexperience|conductcolony|gliascience|glia|ppe|"
+    r"microfluidic\w*|animal\w*|rodent\w*|zebrafish|livestock|maze\w*|vivarium|"
+    r"histopath\w*|patholog\w*|microscop\w*|radiolog\w*|temporal\s+reasoning|"
+    r"retracted|rct\w*|clinical\w*|biomed\w*|pubmed|pmid|nih|sbir|fda|hipaa|irb|"
+    r"patient\w*|mortality|neuroscien\w*|veterinar\w*|cattle|prisma|pico|qpcr|omics"
+    r")\b",
+    re.IGNORECASE,
+)
+
 _SKIP_DIRS = {".git", ".pytest_cache", "__pycache__", "build", "dist", "work", "outputs"}
 
 
@@ -29,8 +40,11 @@ def _iter_repo_text_files(root: Path) -> list[Path]:
             ".py",
             ".md",
             ".toml",
+            ".cff",
             ".json",
             ".jsonl",
+            ".csv",
+            ".tsv",
             ".html",
             ".svg",
             "",
@@ -39,21 +53,20 @@ def _iter_repo_text_files(root: Path) -> list[Path]:
     return files
 
 
-def test_version_changelog_and_style_guide_sync() -> None:
+def test_version_citation_changelog_and_style_guide_sync() -> None:
     root = Path(__file__).resolve().parent.parent
     version_txt = (root / "VERSION").read_text(encoding="utf-8").strip()
-    assert version_txt == "0.2.0"
+    assert version_txt == "0.3.0"
     assert conducttraining.__version__ == version_txt
     assert f"## [{version_txt}]" in (root / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert f"version: {version_txt}" in (root / "CITATION.cff").read_text(encoding="utf-8")
     assert "Version **1.0.0**" in (root / "STYLE_GUIDE.md").read_text(encoding="utf-8")
     assert (root / "docs" / "COMPETITIVE_LANDSCAPE.md").exists()
-    cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-    assert f"version: {version_txt}" in cff
-    assert "https://orcid.org/0000-0002-9902-5077" in cff
-    assert "https://github.com/ConductScience-Foundation/conducttraining" in cff
+    assert not (root / "conducttraining" / "recipes.py").exists()
+    assert not (root / "tests" / "test_recipes_and_webapp.py").exists()
 
 
-def test_no_secrets_local_paths_or_private_ips() -> None:
+def test_no_secrets_local_paths_private_ips_or_internal_domain_leakage() -> None:
     root = Path(__file__).resolve().parent.parent
     this_file = Path(__file__).resolve()
     for file_path in _iter_repo_text_files(root):
@@ -62,4 +75,6 @@ def test_no_secrets_local_paths_or_private_ips() -> None:
         text = file_path.read_text(encoding="utf-8")
         for rx in _SECRET_PATTERNS:
             match = rx.search(text)
-            assert match is None, f"Forbidden pattern '{match.group(0)}' found in {file_path}"
+            assert match is None, f"Forbidden secret/IP pattern '{match.group(0)}' found in {file_path}"
+        leak = _FORBIDDEN_DOMAIN_LEAK_RE.search(text)
+        assert leak is None, f"Forbidden internal domain/vertical term '{leak.group(0)}' found in {file_path}"

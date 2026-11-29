@@ -1,11 +1,11 @@
 {
   "rules": [
     {
-      "name": "high_null_p_value",
+      "name": "low_confidence_score",
       "kind": "math",
-      "field": "metadata.p_value",
-      "op": "gte",
-      "value": 0.50,
+      "field": "metadata.confidence_score",
+      "op": "lt",
+      "value": 0.25,
       "label": "unsupported"
     },
     {

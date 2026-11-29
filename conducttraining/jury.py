@@ -419,7 +419,7 @@ class MockJuryProvider:
             blob = " ".join(
                 filter(None, [card.text, card.claim, card.option_a, card.option_b])
             ).lower()
-            if "statistically significant" in blob or "reduced mortality" in blob or "clear_pass" in blob:
+            if "supported" in blob or "verified" in blob or "clear_pass" in blob:
                 anchor = choices[0]
             elif "no significant difference" in blob or "contradict" in blob or "defect" in blob:
                 anchor = choices[min(1, len(choices) - 1)]

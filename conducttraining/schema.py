@@ -340,8 +340,8 @@ def split_cards_zero_leakage(
 ) -> tuple[dict[str, list[TaskCard]], DatasetReceipt]:
     """Deterministically partition `cards` into `train`, `dev`, and `test` with zero group leakage.
 
-    Cards sharing the same `group_id` (e.g., sentences from one PubMed abstract, frames from
-    one behavioral video, or claims from one clinical trial) are locked into the same split.
+    Cards sharing the same `group_id` (e.g., paragraphs from one source document, frames from
+    one recording, or items from one conversation thread) are locked into the same split.
     """
     total_ratio = train_ratio + dev_ratio + test_ratio
     if abs(total_ratio - 1.0) > 1e-6:

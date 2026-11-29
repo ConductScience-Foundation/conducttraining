@@ -21,7 +21,7 @@ def test_task_card_four_modes_and_validation() -> None:
     c_text = TaskCard(
         task_type=TaskType.TEXT_CLASSIFICATION,
         prompt="Classify sentiment",
-        text="Two short clear sentences. Outcomes improved.",
+        text="Two short clear sentences. Latency improved.",
     )
     assert c_text.card_id.startswith("card_")
     assert len(c_text.choices) == 3
@@ -29,24 +29,24 @@ def test_task_card_four_modes_and_validation() -> None:
     c_quote = TaskCard(
         task_type=TaskType.QUOTE_VERIFICATION,
         prompt="Verify claim",
-        claim="Pain decreased",
-        text="Pain decreased by 40% at day 14.",
-        quote_span="Pain decreased by 40%",
+        claim="Latency decreased",
+        text="Latency decreased by 40% in benchmark runs.",
+        quote_span="Latency decreased by 40%",
     )
     assert c_quote.valid_label_values() == {"supported", "unsupported", "contradicted"}
 
     c_dpo = TaskCard(
         task_type=TaskType.PAIRWISE_DPO,
         prompt="Choose better summary",
-        option_a="Concise accurate clinical summary.",
+        option_a="Concise accurate technical summary.",
         option_b="Verbose speculative summary.",
     )
     assert "prefer_a" in c_dpo.valid_label_values()
 
     c_vis = TaskCard(
         task_type=TaskType.VISION_CARD,
-        prompt="Check maze wall",
-        image_url="https://example.com/specimens/maze_01.png",
+        prompt="Check shape alignment",
+        image_url="https://example.com/images/shape_01.png",
     )
     assert "pass" in c_vis.valid_label_values()
 
@@ -70,7 +70,7 @@ def test_task_card_four_modes_and_validation() -> None:
 def test_content_sha256_determinism_and_jsonl_roundtrip(tmp_path: Path) -> None:
     c1 = TaskCard(
         card_id="fixed_id",
-        group_id="pmid_100",
+        group_id="doc_100",
         task_type=TaskType.TEXT_CLASSIFICATION,
         prompt="Prompt",
         text="Identical stimulus text.",
@@ -78,13 +78,12 @@ def test_content_sha256_determinism_and_jsonl_roundtrip(tmp_path: Path) -> None:
     )
     c2 = TaskCard(
         card_id="different_id",
-        group_id="pmid_100",
+        group_id="doc_100",
         task_type=TaskType.TEXT_CLASSIFICATION,
         prompt="Prompt",
         text="Identical stimulus text.",
         jury_summary=None,
     )
-    # Content hash depends only on canonical stimulus + choices, not transient jury_summary
     assert c1.content_sha256() == c2.content_sha256()
 
     out_file = tmp_path / "cards.jsonl"
@@ -98,7 +97,6 @@ def test_resolve_active_judgments_with_undo_and_reviewer_isolation() -> None:
         GoldJudgment(judgment_id="j1", card_id="c1", reviewer_id="alice", action="label", label="positive"),
         GoldJudgment(judgment_id="j2", card_id="c2", reviewer_id="alice", action="label", label="negative"),
         GoldJudgment(judgment_id="j3", card_id="c1", reviewer_id="bob", action="label", label="negative"),
-        # Alice presses Z (undo) to pop j2 on c2
         GoldJudgment(judgment_id="j4", card_id="c2", reviewer_id="alice", action="undo"),
     ]
     alice_map = resolve_active_judgments(events, reviewer_id="alice")
@@ -112,15 +110,14 @@ def test_resolve_active_judgments_with_undo_and_reviewer_isolation() -> None:
 
 def test_zero_leakage_group_splitter() -> None:
     cards: list[TaskCard] = []
-    # 20 articles, each with 4 sentences = 80 cards
     for g in range(20):
         for s in range(4):
             cards.append(
                 TaskCard(
-                    card_id=f"art{g:02d}_s{s}",
-                    group_id=f"PMID_{1000 + g}",
+                    card_id=f"doc{g:02d}_s{s}",
+                    group_id=f"DOC_{1000 + g}",
                     task_type=TaskType.TEXT_CLASSIFICATION,
-                    text=f"Article {g} sentence {s}.",
+                    text=f"Document {g} sentence {s}.",
                 )
             )
 
@@ -139,7 +136,6 @@ def test_zero_leakage_group_splitter() -> None:
     assert train_groups.isdisjoint(test_groups)
     assert dev_groups.isdisjoint(test_groups)
 
-    # Repeatability with same seed
     splits_2, receipt_2 = split_cards_zero_leakage(
         cards, train_ratio=0.7, dev_ratio=0.15, test_ratio=0.15, seed=123
     )

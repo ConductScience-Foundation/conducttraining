@@ -25,8 +25,8 @@ class ColabExportConfig(BaseModel):
             "google/gemma-2-9b-it",
         ]
     )
-    encoder_model: str = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"
-    fallback_encoder_model: str = "microsoft/deberta-v3-base"
+    encoder_model: str = "microsoft/deberta-v3-base"
+    fallback_encoder_model: str = "distilbert/distilbert-base-uncased"
     llm_base_model: str = "unsloth/Qwen2.5-7B-Instruct-bnb-4bit"
     lora_r: int = Field(default=16, ge=4, le=256)
     lora_alpha: int = Field(default=16, ge=4, le=512)
@@ -301,7 +301,7 @@ if all_cards:
         _md_cell(
             _cid("encoder_header"),
             [
-                "## Stage 3A: `DeBERTa-v3` / `BiomedBERT` Cross-Encoder Training (Checkpoint-Resumable)",
+                "## Stage 3A: `DeBERTa-v3` Cross-Encoder Training (Checkpoint-Resumable)",
                 "",
                 "Trains a fast, calibrated cross-encoder sequence classifier (`claim + text -> label`) with automatic checkpoint resumption on Google Drive.",
             ],

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+  <rect width="480" height="320" fill="#181D26"/>
+  <circle cx="240" cy="160" r="82" fill="#F8D458" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="24" y="36" fill="#F5F6F8" font-family="sans-serif" font-size="16" font-weight="bold">Item A01: Centered Circle</text>
+</svg>
