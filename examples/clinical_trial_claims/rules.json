@@ -1,0 +1,17 @@
+{
+  "rules": [
+    {
+      "name": "high_null_p_value",
+      "kind": "math",
+      "field": "metadata.p_value",
+      "op": "gte",
+      "value": 0.50,
+      "label": "unsupported"
+    },
+    {
+      "name": "missing_verbatim_quote",
+      "kind": "verbatim_quote_missing",
+      "label": "unsupported"
+    }
+  ]
+}

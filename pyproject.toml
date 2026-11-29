@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conducttraining"
+dynamic = ["version"]
+description = "Zero-Docker 3-tier dataset distillation, blind LLM jury, 3-second flashcard UI, scientific kappa receipts, and Colab trainer exporter."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "ConductScience", email = "engineering@conductscience.com" },
+]
+keywords = [
+  "active-learning",
+  "annotation",
+  "data-centric-ai",
+  "dpo",
+  "fine-tuning",
+  "inter-rater-reliability",
+  "cohens-kappa",
+  "fleiss-kappa",
+  "llm-as-a-judge",
+  "weak-supervision",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "pydantic>=2.0,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ShuhanCS/conducttraining"
+Repository = "https://github.com/ShuhanCS/conducttraining"
+Issues = "https://github.com/ShuhanCS/conducttraining/issues"
+
+[project.scripts]
+ctrain = "conducttraining.cli:main"
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }
+
+[tool.setuptools.packages.find]
+include = ["conducttraining*"]
+
+[tool.setuptools.package-data]
+conducttraining = ["ui/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
