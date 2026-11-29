@@ -1,20 +1,31 @@
 # ConductTraining (`ctrain`)
 
-**Zero-Docker 3-tier dataset distillation, blind multi-LLM jury, 3-second flashcard web app, cryptographic human-kappa benchmark receipts, and 1-click Google Colab A100 trainer exporter.**
+**Open-source cross-science dataset distillation, blind multi-LLM jury, 3-second flashcard web app, cryptographic inter-rater kappa receipts, and 1-click Google Colab GPU trainer exporter.**
 
-- **Repository:** https://github.com/ShuhanCS/conducttraining
+- **Repository:** https://github.com/ConductScience-Foundation/conducttraining
+- **Public Open-Science Home:** https://conductscience.org
 - **License:** MIT (`LICENSE`)
-- **Version:** `0.1.0` (`VERSION`)
+- **Version:** `0.2.0` (`VERSION`)
+- **Citation:** `CITATION.cff` (GitHub **"Cite this repository"** ready)
 - **Competitive Landscape:** [`docs/COMPETITIVE_LANDSCAPE.md`](docs/COMPETITIVE_LANDSCAPE.md)
 - **UI & Copy Style Guide:** [`STYLE_GUIDE.md`](STYLE_GUIDE.md)
 
 ---
 
-## Why `conducttraining` Exists
+## Built for All of Science (Zero Docker, Free Forever)
 
-Turning 50,000 raw clinical passages, behavioral frames, apparatus inspections, or preference pairs into a fine-tuned model usually requires stitching together four incompatible tools, deploying Docker + PostgreSQL, or paying per-seat commercial licenses.
+Turning 50,000 raw behavioral video frames, confocal microscopy tiles, clinical trial abstracts, qPCR curves, or LLM preference pairs into a trained model and a peer-reviewable *Methods* section usually requires paying per-seat commercial fees (Covidence, Rayyan, Prodigy) or maintaining heavy Docker + database stacks (Argilla, Label Studio).
 
-`conducttraining` (`ctrain`) installs in under one second with a single runtime dependency (`pydantic>=2.0`) and compresses dataset creation by 100x through a **3-tier active distillation funnel**:
+`conducttraining` (`ctrain`) installs in under one second with a single runtime dependency (`pydantic>=2.0`), ships **6 built-in cross-science starter recipes**, and also exports a **100% browser-local static web service (`ctrain export-webapp`)** for https://conductscience.org where sensitive lab or clinical files never leave the researcher's computer:
+
+| Recipe Slug (`ctrain init <slug>`) | Scientific Domain | Default Card Mode & Zero-Leakage `group_id` | Recommended Backbone |
+| --- | --- | --- | --- |
+| `animal_behavior` | Neuroscience / Ethology / Behavioral Video | `vision_card` (animal + recording session ID) | `google/vit-base-patch16-224` |
+| `microscopy_pathology` | Cell Biology / Glia / Histopathology | `vision_card` in darkroom mode (donor/biopsy ID) | `microsoft/swin-base-patch4-window7-224` |
+| `systematic_review` | PRISMA Screening & Clinical Trials | `text_classification` + PICO `<mark>` spans (PMID/DOI) | `microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext` |
+| `omics_assay_qc` | Bioinformatics / qPCR / Analytical Chemistry | `vision_card` + R-squared/Ct math rules (plate/run ID) | `allenai/scibert_scivocab_uncased` |
+| `clinical_dpo` | Scientific & Biomedical LLM Alignment | `pairwise_dpo` A/B preference cards (case ID) | `unsloth/Qwen2.5-7B-Instruct-bnb-4bit` |
+| `lab_safety_ppe` | Lab PPE, Microfluidics & Apparatus QC | `vision_card` optical inspection (camera/bay shift ID) | `google/vit-base-patch16-224` |
 
 ```mermaid
 flowchart LR
@@ -95,6 +106,13 @@ ctrain split examples/clinical_trial_claims/raw_claims.jsonl --out-dir work/spli
 
 # 6. Export disconnect-proof Google Colab A100 notebook
 ctrain export-colab --out work/conducttraining_a100.ipynb --track both
+
+# 7. Scaffold any cross-science starter workspace (e.g. animal_behavior, microscopy_pathology, systematic_review)
+ctrain recipes
+ctrain init animal_behavior --out-dir work/mouse_oft
+
+# 8. Export zero-backend static web service for https://conductscience.org or GitHub Pages
+ctrain export-webapp --out-dir work/web_service
 ```
 
 ---

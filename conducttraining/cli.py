@@ -12,8 +12,10 @@ from conducttraining.auto import AutoLabelPipeline, load_rules_file
 from conducttraining.colab import ColabExportConfig, export_colab_notebook
 from conducttraining.jury import BlindJuryEngine, build_jurors_from_specs, save_review_deck
 from conducttraining.metrics import run_score_files
+from conducttraining.recipes import RECIPES, init_recipe_workspace, list_recipes
 from conducttraining.schema import load_cards, save_jsonl, split_cards_zero_leakage
 from conducttraining.server import create_flashcard_server, sanitize_reviewer_id
+from conducttraining.webapp import export_static_webapp
 
 
 def _version_str() -> str:
@@ -201,6 +203,44 @@ def build_parser() -> argparse.ArgumentParser:
         help="Unsloth/HF base LLM checkpoint for QLoRA",
     )
 
+    # 7. ctrain recipes
+    sub.add_parser(
+        "recipes",
+        help="List all built-in cross-science starter recipes (behavior, microscopy, PRISMA, omics, DPO, PPE).",
+    )
+
+    # 8. ctrain init
+    p_init = sub.add_parser(
+        "init",
+        help="Scaffold a ready-to-run scientific labeling + training workspace from a built-in recipe.",
+    )
+    p_init.add_argument(
+        "recipe",
+        choices=sorted(RECIPES.keys()),
+        help="Built-in scientific recipe slug",
+    )
+    p_init.add_argument(
+        "--out-dir",
+        default=None,
+        help="Target workspace folder (defaults to ./<recipe>)",
+    )
+    p_init.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Overwrite existing scaffold files if present",
+    )
+
+    # 9. ctrain export-webapp
+    p_web = sub.add_parser(
+        "export-webapp",
+        help="Export zero-backend static web service (index.html) for https://conductscience.org or GitHub Pages.",
+    )
+    p_web.add_argument(
+        "--out-dir",
+        default="web_service",
+        help="Output directory for self-contained index.html (default: web_service)",
+    )
+
     return parser
 
 
@@ -340,6 +380,32 @@ def main(argv: list[str] | None = None) -> int:
         )
         dest = export_colab_notebook(args.out, config=cfg)
         print(f"Exported disconnect-proof Colab A100 notebook: {dest.resolve()}")
+        return 0
+
+    if args.command == "recipes":
+        payload = [
+            {
+                "slug": r.slug,
+                "title": r.title,
+                "domain": r.domain,
+                "recommended_encoder": r.recommended_encoder,
+                "recommended_colab_track": r.recommended_colab_track,
+                "summary": r.summary,
+            }
+            for r in list_recipes()
+        ]
+        print(json.dumps(payload, indent=2))
+        return 0
+
+    if args.command == "init":
+        target = args.out_dir or args.recipe
+        info = init_recipe_workspace(args.recipe, target, overwrite=args.overwrite)
+        print(json.dumps(info, indent=2))
+        return 0
+
+    if args.command == "export-webapp":
+        dest = export_static_webapp(args.out_dir)
+        print(f"Exported zero-backend ConductTraining static web service: {dest.resolve()}")
         return 0
 
     parser.print_help()

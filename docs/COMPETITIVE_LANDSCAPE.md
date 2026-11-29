@@ -1,7 +1,8 @@
 # Competitive Landscape (2025-2026): Fast Annotation, LLM Juries, and Active-Learning Fine-Tuning
 
-**Document version:** 0.1.0  
-**Repository:** https://github.com/ShuhanCS/conducttraining
+**Document version:** 0.2.0  
+**Repository:** https://github.com/ConductScience-Foundation/conducttraining  
+**Public Service Home:** https://conductscience.org
 
 ## Executive Summary: The Open-Source Whitespace
 

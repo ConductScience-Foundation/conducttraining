@@ -3,6 +3,23 @@
 All notable changes to `conducttraining` are documented in this file.
 This project adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-11-29
+
+### Added
+- **Cross-Science Starter Recipes (`conducttraining/recipes.py`, `ctrain recipes`, `ctrain init`):**
+  - Six built-in, CPU-runnable scientific domain starter packs with zero-leakage `group_id` isolation and pre-wired Tier-1 rules:
+    1. `animal_behavior`: rodent/zebrafish/livestock video-frame behavior classification (grooming, rearing, freezing, locomotion) with kinematic thresholds.
+    2. `microscopy_pathology`: darkroom-calibrated fluorescence/confocal glia & histopathology patch grading with Laplacian focus-artifact pre-filtering.
+    3. `systematic_review`: PRISMA title/abstract & PICO clinical trial screening replacing per-seat commercial review software.
+    4. `omics_assay_qc`: qPCR amplification, ELISA, chromatography, and spectroscopy curve quality control with R-squared rules.
+    5. `clinical_dpo`: side-by-side scientific & biomedical LLM preference alignment (`pairwise_dpo`) for `TRL DPOTrainer`.
+    6. `lab_safety_ppe`: benchtop PPE compliance and microfluidic/apparatus optical defect inspection.
+- **Zero-Backend Free Open-Science Web Service (`conducttraining/webapp.py`, `ctrain export-webapp`):**
+  - Exports a single self-contained static `index.html` deployable for $0/month on https://conductscience.org or GitHub Pages.
+  - Runs 100% inside the scientist's browser (zero server upload, HIPAA/IRB-friendly) with `.jsonl`/`.json`/`.csv`/local-image drag-and-drop import, blind `Rater A` / `Rater B` switching, exact Cohen's kappa + 95% confidence interval calculation, manuscript *Methods* Markdown report download, and 1-click Google Colab `.ipynb` download.
+- **Scholarly Citation & ConductScience Foundation Metadata (`CITATION.cff`, `pyproject.toml`, `README.md`):**
+  - Added GitHub-native `CITATION.cff` crediting Shuhan He (ORCID https://orcid.org/0000-0002-9902-5077) and ConductScience Foundation (https://conductscience.org) under https://github.com/ConductScience-Foundation/conducttraining.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added

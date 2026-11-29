@@ -42,11 +42,15 @@ def _iter_repo_text_files(root: Path) -> list[Path]:
 def test_version_changelog_and_style_guide_sync() -> None:
     root = Path(__file__).resolve().parent.parent
     version_txt = (root / "VERSION").read_text(encoding="utf-8").strip()
-    assert version_txt == "0.1.0"
+    assert version_txt == "0.2.0"
     assert conducttraining.__version__ == version_txt
     assert f"## [{version_txt}]" in (root / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "Version **1.0.0**" in (root / "STYLE_GUIDE.md").read_text(encoding="utf-8")
     assert (root / "docs" / "COMPETITIVE_LANDSCAPE.md").exists()
+    cff = (root / "CITATION.cff").read_text(encoding="utf-8")
+    assert f"version: {version_txt}" in cff
+    assert "https://orcid.org/0000-0002-9902-5077" in cff
+    assert "https://github.com/ConductScience-Foundation/conducttraining" in cff
 
 
 def test_no_secrets_local_paths_or_private_ips() -> None:

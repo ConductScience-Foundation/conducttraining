@@ -48,9 +48,17 @@ from conducttraining.schema import (
     save_jsonl,
     split_cards_zero_leakage,
 )
+from conducttraining.recipes import (
+    RECIPES,
+    ScientificRecipe,
+    build_recipe_bundle,
+    init_recipe_workspace,
+    list_recipes,
+)
 from conducttraining.server import FlashcardDeckStore, create_flashcard_server
+from conducttraining.webapp import build_static_webapp_html, export_static_webapp
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "ABSTAIN",
@@ -74,19 +82,26 @@ __all__ = [
     "MockJuryProvider",
     "OllamaProvider",
     "OpenAICompatibleProvider",
+    "RECIPES",
+    "ScientificRecipe",
     "SilverRecord",
     "TaskCard",
     "TaskType",
     "VLLMBatchProvider",
     "__version__",
     "build_colab_notebook",
+    "build_recipe_bundle",
+    "build_static_webapp_html",
     "canonical_sha256",
     "compile_declarative_rule",
     "compute_cohens_kappa",
     "compute_fleiss_kappa",
     "create_flashcard_server",
     "export_colab_notebook",
+    "export_static_webapp",
+    "init_recipe_workspace",
     "labeling_function",
+    "list_recipes",
     "load_cards",
     "load_judgments_jsonl",
     "load_rules_file",
