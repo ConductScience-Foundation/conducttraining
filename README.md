@@ -7,9 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ConductScience-Foundation/conducttraining/actions/workflows/ci.yml">
-    <img alt="CI Status" src="https://github.com/ConductScience-Foundation/conducttraining/actions/workflows/ci.yml/badge.svg">
-  </a>
+  <a href="https://github.com/ConductScience-Foundation/conducttraining/actions/workflows/ci.yml"><img alt="CI Status" src="https://github.com/ConductScience-Foundation/conducttraining/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-F8D458?labelColor=10141A">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-1E42A8?labelColor=10141A">
   <img alt="Runtime Dependencies: 1 (pydantic)" src="https://img.shields.io/badge/runtime%20deps-1%20(pydantic)-15803D?labelColor=10141A">
@@ -25,19 +23,9 @@ Built by **[Shuhan He](https://github.com/ShuhanCS)** (`https://github.com/Shuha
 <p align="center">
   <sub>ATTRIBUTED TO &amp; SUPPORTED BY</sub>
   <br/><br/>
-  <a href="https://conductscience.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/.github/main/assets/cs-badge-dark.svg">
-      <img alt="ConductScience" src="https://raw.githubusercontent.com/ConductScience-Foundation/.github/main/assets/cs-badge-light.svg" height="38" align="middle">
-    </picture>
-  </a>
+  <a href="https://conductscience.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/.github/main/assets/cs-badge-dark.svg"><img alt="ConductScience" src="https://raw.githubusercontent.com/ConductScience-Foundation/.github/main/assets/cs-badge-light.svg" height="38" align="middle"></picture></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ShuhanCS">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/.github/main/assets/shuhancs-badge-dark.svg">
-      <img alt="Shuhan He (@ShuhanCS)" src="https://raw.githubusercontent.com/ConductScience-Foundation/.github/main/assets/shuhancs-badge-light.svg" height="38" align="middle">
-    </picture>
-  </a>
+  <a href="https://github.com/ShuhanCS"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/.github/main/assets/shuhancs-badge-dark.svg"><img alt="Shuhan He (@ShuhanCS)" src="https://raw.githubusercontent.com/ConductScience-Foundation/.github/main/assets/shuhancs-badge-light.svg" height="38" align="middle"></picture></a>
 </p>
 
 ---
