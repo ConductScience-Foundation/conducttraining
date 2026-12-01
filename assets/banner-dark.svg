@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="ConductTraining (ctrain) — Zero-Docker Dataset Distillation and 3-Second Flashcard Labeling">
+  <defs>
+    <linearGradient id="ct-bg-d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="60%" stop-color="#141923"/>
+      <stop offset="100%" stop-color="#1B2332"/>
+    </linearGradient>
+    <pattern id="ct-grid-d" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="16" fill="url(#ct-bg-d)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#ct-grid-d)"/>
+  <rect x="0" y="0" width="1200" height="5" rx="2" fill="#F8D458"/>
+
+  <!-- Wordmark badge -->
+  <rect x="64" y="48" width="112" height="34" rx="8" fill="#1E2430" stroke="#334155" stroke-width="1"/>
+  <text x="120" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="800" fill="#F8FAFC">Conduct</text>
+  <rect x="180" y="48" width="104" height="34" rx="8" fill="#F8D458"/>
+  <text x="232" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="800" fill="#10141A">Training</text>
+  <rect x="298" y="52" width="126" height="26" rx="13" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+  <text x="361" y="69" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#F8D458">ctrain v0.3.0</text>
+
+  <!-- Main Headline -->
+  <text x="64" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.7" fill="#F8FAFC">Any Data to Verified Training Set</text>
+  <text x="64" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18" fill="#CBD5E1">Zero-Docker ingestion, blind multi-LLM juries, 3-second flashcard UI,</text>
+  <text x="64" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18" fill="#CBD5E1">exact Cohen/Fleiss kappa receipts, and 1-click Colab A100 LoRA export.</text>
+
+  <!-- Metric pills -->
+  <g transform="translate(64, 232)">
+    <rect x="0" y="0" width="166" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="83" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#F8D458">1 dep: pydantic</text>
+    <rect x="178" y="0" width="162" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="259" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#93C5FD">4 card modes</text>
+    <rect x="352" y="0" width="176" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="440" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#34D399">zero-leakage split</text>
+    <rect x="540" y="0" width="144" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="612" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#E2E8F0">MIT License</text>
+  </g>
+
+  <!-- Right side stylized flashcard mock -->
+  <g transform="translate(808, 42)">
+    <rect x="0" y="0" width="332" height="232" rx="14" fill="#161D29" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#94A3B8">TIER 3 FLASHCARD  1 / 400</text>
+    <rect x="236" y="14" width="76" height="22" rx="11" fill="#1E293B" stroke="#475569"/>
+    <text x="274" y="29" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#F8D458">2.4 s/card</text>
+    <line x1="20" y1="44" x2="312" y2="44" stroke="#263042"/>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Does the passage support the claim?</text>
+    <rect x="20" y="82" width="292" height="44" rx="8" fill="#1F2937" stroke="#F8D458" stroke-opacity="0.45"/>
+    <rect x="20" y="82" width="4" height="44" rx="2" fill="#F8D458"/>
+    <text x="34" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">Quote verified (exact substring)</text>
+    <text x="34" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">Jury entropy: 0.91 -> human review</text>
+    <!-- Keycaps -->
+    <rect x="20" y="146" width="90" height="34" rx="8" fill="#F8D458"/>
+    <text x="65" y="167" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="800" fill="#10141A">[1] Support</text>
+    <rect x="121" y="146" width="90" height="34" rx="8" fill="#1E293B" stroke="#475569"/>
+    <text x="166" y="167" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#E2E8F0">[2] Unclear</text>
+    <rect x="222" y="146" width="90" height="34" rx="8" fill="#1E293B" stroke="#475569"/>
+    <text x="267" y="167" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#E2E8F0">[3] Reject</text>
+    <text x="20" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#64748B">Cohen k = 0.89 (95% CI 0.84-0.93)</text>
+  </g>
+</svg>
