@@ -67,6 +67,8 @@ Every labeling session ships with WCAG 2.2 AA Light and Dark modes (press `T` an
 
 ### Zero-Backend Local Browser App (`ctrain export-webapp`)
 
+**Try it live right now (zero install, files stay local in your browser):** https://conductscience-foundation.github.io/conducttraining/
+
 Drag and drop `.csv`, `.tsv`, `.jsonl`, `.json`, `.txt`, or image folders directly in the browser with zero server, zero upload, and instant `.jsonl` + kappa receipt + Colab `.ipynb` export:
 
 <p align="center">
