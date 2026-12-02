@@ -1,14 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img alt="ConductTraining (ctrain) — Zero-Docker Dataset Distillation and 3-Second Flashcard Labeling" src="assets/banner-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/banner-light.svg">
+    <img alt="ConductTraining (ctrain) — Zero-Docker Dataset Distillation and 3-Second Flashcard Labeling" src="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/banner-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/ConductScience-Foundation/conducttraining/actions/workflows/ci.yml"><img alt="CI Status" src="https://github.com/ConductScience-Foundation/conducttraining/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-F8D458?labelColor=10141A">
+  <a href="https://pypi.org/project/conducttraining/"><img alt="PyPI" src="https://img.shields.io/pypi/v/conducttraining?color=F8D458&labelColor=10141A"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-1E42A8?labelColor=10141A">
   <img alt="Runtime Dependencies: 1 (pydantic)" src="https://img.shields.io/badge/runtime%20deps-1%20(pydantic)-15803D?labelColor=10141A">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-10141A?labelColor=10141A">
@@ -38,9 +38,9 @@ Every labeling session ships with WCAG 2.2 AA Light and Dark modes (press `T` an
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/ui-flashcard-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/ui-flashcard-light.png">
-    <img alt="ConductTraining 3-Second Flashcard UI (Light and Dark Mode)" src="assets/ui-flashcard-light.png" width="96%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/ui-flashcard-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/ui-flashcard-light.png">
+    <img alt="ConductTraining 3-Second Flashcard UI (Light and Dark Mode)" src="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/ui-flashcard-light.png" width="96%">
   </picture>
 </p>
 
@@ -49,7 +49,7 @@ Every labeling session ships with WCAG 2.2 AA Light and Dark modes (press `T` an
 
 | Light Mode (Warm Sand `#FBFAF6`) | Dark Mode (Low-Glare Slate `#0E1218`) |
 | --- | --- |
-| ![Flashcard UI Light](assets/ui-flashcard-light.png) | ![Flashcard UI Dark](assets/ui-flashcard-dark.png) |
+| ![Flashcard UI Light](https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/ui-flashcard-light.png) | ![Flashcard UI Dark](https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/ui-flashcard-dark.png) |
 
 </details>
 
@@ -61,9 +61,9 @@ Drag and drop `.csv`, `.tsv`, `.jsonl`, `.json`, `.txt`, or image folders direct
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/ui-webapp-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/ui-webapp-light.png">
-    <img alt="ConductTraining Zero-Backend Browser App" src="assets/ui-webapp-light.png" width="96%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/ui-webapp-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/ui-webapp-light.png">
+    <img alt="ConductTraining Zero-Backend Browser App" src="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/ui-webapp-light.png" width="96%">
   </picture>
 </p>
 
@@ -77,9 +77,9 @@ Most data-labeling and fine-tuning stacks force you to write bespoke JSON conver
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-funnel-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/architecture-funnel-light.svg">
-    <img alt="ConductTraining 3-Tier Active Distillation Pipeline" src="assets/architecture-funnel-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/architecture-funnel-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/architecture-funnel-light.svg">
+    <img alt="ConductTraining 3-Tier Active Distillation Pipeline" src="https://raw.githubusercontent.com/ConductScience-Foundation/conducttraining/main/assets/architecture-funnel-light.svg" width="100%">
   </picture>
 </p>
 
@@ -90,11 +90,14 @@ Most data-labeling and fine-tuning stacks force you to write bespoke JSON conver
 ### Install
 
 ```bash
+pip install conducttraining
+```
+
+Or install from source for development:
+
+```bash
 git clone https://github.com/ConductScience-Foundation/conducttraining.git
 cd conducttraining
-python -m pip install -e .
-
-# With pytest for running the full test suite:
 python -m pip install -e ".[dev]"
 ```
 
